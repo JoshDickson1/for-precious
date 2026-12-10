@@ -8,7 +8,7 @@ import {
 import type { HeroProps } from "@/components/hero/types";
 
 const STORAGE_KEY = "fp-hero-variant";
-const DEFAULT_VARIANT: HeroVariantId = 1;
+const DEFAULT_VARIANT: HeroVariantId = 3;
 
 function readVariant(): HeroVariantId {
   if (typeof window === "undefined") return DEFAULT_VARIANT;

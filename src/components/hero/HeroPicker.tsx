@@ -14,6 +14,7 @@ export function HeroPicker({
   const [open, setOpen] = useState(false);
   const index = HERO_VARIANTS.findIndex((variant) => variant.id === value);
   const active = HERO_VARIANTS[index] ?? HERO_VARIANTS[0];
+  const position = (index >= 0 ? index : 0) + 1;
 
   function step(direction: -1 | 1) {
     const next = (index + direction + HERO_VARIANTS.length) % HERO_VARIANTS.length;
@@ -40,7 +41,7 @@ export function HeroPicker({
             aria-label="Collapse hero picker"
           >
             <p className="font-sans text-[0.54rem] uppercase tracking-[0.24em] text-white/40">
-              Hero {String(active.id).padStart(2, "0")} /{" "}
+              Hero {String(position).padStart(2, "0")} /{" "}
               {String(HERO_VARIANTS.length).padStart(2, "0")}
             </p>
             <p className="font-sans text-[0.72rem] font-medium text-white/90">
@@ -75,7 +76,7 @@ export function HeroPicker({
           title="Preview hero variants"
         >
           <span className="font-sans text-[0.58rem] font-medium uppercase tracking-[0.22em] text-white/55">
-            Hero {String(active.id).padStart(2, "0")} / {String(HERO_VARIANTS.length).padStart(2, "0")}
+            Hero {String(position).padStart(2, "0")} / {String(HERO_VARIANTS.length).padStart(2, "0")}
           </span>
           <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/10 text-white/70 transition-colors group-hover:bg-white/15 group-hover:text-white">
             <ChevronUp className="h-3.5 w-3.5" />
