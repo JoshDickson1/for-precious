@@ -17,9 +17,10 @@ import { MemoryCard } from "@/components/cards/MemoryCard";
 import { FlowerVideo } from "@/components/floral/FlowerVideo";
 import { Lily } from "@/components/floral/Lily";
 import { LilyGarland } from "@/components/floral/LilyGarland";
-import { FadeIn, Reveal } from "@/components/motion/Reveal";
+import { Hero } from "@/components/hero";
+import { Reveal } from "@/components/motion/Reveal";
 import { buttonVariants } from "@/components/ui/button";
-import { Card, Chip } from "@/components/ui/surface";
+import { Card } from "@/components/ui/surface";
 import { publishedMemories } from "@/content/memories";
 import { dailyItemFor } from "@/content/daily";
 import { features } from "@/config/features";
@@ -80,100 +81,17 @@ export default function Home() {
     };
   }, [now]);
 
+  const timezoneLabel = site.timezone.split("/")[1]?.replace("_", " ") ?? "";
+
   return (
     <div>
-      <section className="relative overflow-hidden pb-16 pt-12 sm:pb-24 sm:pt-16">
-        <div className="relative grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
-          <div>
-            <FadeIn delay={0.05}>
-              <div className="flex flex-wrap items-center gap-3">
-                <Chip className="border-rose-soft/60 bg-surface/80">
-                  {today}
-                </Chip>
-                <span className="text-[0.7rem] uppercase tracking-[0.2em] text-ink-muted">
-                  {site.timezone.split("/")[1]?.replace("_", " ")}
-                </span>
-              </div>
-            </FadeIn>
-
-            <FadeIn delay={0.15}>
-              <h1 className="mt-7 font-display text-display-xl text-balance text-ink">
-                {greeting},
-                <br />
-                <span className="italic text-rose-deep">{site.her.name}.</span>
-              </h1>
-            </FadeIn>
-
-            <FadeIn delay={0.25}>
-              <p className="mt-7 max-w-md text-pretty text-[1rem] leading-relaxed text-ink-muted">
-                There's a little world here I made just for you — our story so
-                far, a small note for today, and one page I hope you find on
-                your own. Look around. I'll wait.
-              </p>
-            </FadeIn>
-
-            <FadeIn delay={0.35}>
-              <div className="mt-9 flex flex-wrap items-center gap-3">
-                <Link
-                  to="/our-story"
-                  className={buttonVariants({ size: "lg" })}
-                >
-                  Start with our story
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <a
-                  href="#today"
-                  className={buttonVariants({
-                    variant: "secondary",
-                    size: "lg",
-                  })}
-                >
-                  Today's little thing
-                </a>
-              </div>
-            </FadeIn>
-
-            <FadeIn delay={0.45}>
-              <p className="mt-8 text-[0.74rem] uppercase tracking-[0.18em] text-ink-muted/80">
-                {publishedMemories.length} chapters so far · one page you
-                haven't found yet
-              </p>
-            </FadeIn>
-          </div>
-
-          <FadeIn
-            delay={0.25}
-            className="relative mx-auto w-full max-w-[300px] sm:max-w-[360px]"
-          >
-            <div className="relative overflow-hidden rounded-t-[999px] rounded-b-xl2 border border-rose/20 bg-gradient-to-b from-[#2A0A1C]/90 via-[#180912]/90 to-[#0B0509]/85 px-6 pb-14 pt-10 shadow-[0_0_90px_-20px_rgba(255,46,154,0.55)] backdrop-blur-xl">
-              <div className="pointer-events-none absolute inset-0 opacity-70 [background-image:radial-gradient(circle_at_30%_20%,rgba(255,46,154,0.32)_0%,transparent_52%)]" />
-              <p className="relative text-center font-sans text-[0.6rem] uppercase tracking-[0.28em] text-ink-muted">
-                since the ninth of October
-              </p>
-              <p className="relative mt-2 text-center font-script text-2xl text-rose-soft">
-                for you, always
-              </p>
-              <Lily
-                size={252}
-                animated
-                className="relative mx-auto mt-5 h-auto w-[204px] sm:w-[252px]"
-              />
-            </div>
-
-            <div className="absolute -bottom-7 -left-4 w-[190px] rotate-[-3deg] rounded-xl2 border border-line bg-surface/95 p-4 shadow-soft backdrop-blur sm:-left-8">
-              <p className="font-display text-2xl leading-none text-ink">
-                Babe.
-              </p>
-              <p className="mt-1 font-display text-2xl italic leading-none text-rose-deep">
-                Baber.
-              </p>
-              <p className="mt-3 text-[0.62rem] uppercase tracking-[0.18em] text-ink-muted">
-                our entire language
-              </p>
-            </div>
-          </FadeIn>
-        </div>
-      </section>
+      <Hero
+        greeting={greeting}
+        name={site.her.name}
+        today={today}
+        timezoneLabel={timezoneLabel}
+        chapterCount={publishedMemories.length}
+      />
 
       <Reveal className="mt-2">
         <section className="relative flex min-h-[340px] items-center overflow-hidden rounded-xl2 border border-line bg-surface sm:min-h-[420px]">

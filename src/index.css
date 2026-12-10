@@ -129,27 +129,3 @@
     scrollbar-width: none;
   }
 }
-
-@keyframes aurora-drift {
-  0% {
-    transform: translate3d(-2.5%, -1%, 0) rotate(-2deg) scale(1.03);
-  }
-  50% {
-    transform: translate3d(2%, 1.5%, 0) rotate(1.4deg) scale(1.06);
-  }
-  100% {
-    transform: translate3d(-1%, 0.5%, 0) rotate(-1deg) scale(1.04);
-  }
-}
-
-.aurora-drift {
-  animation: aurora-drift 34s ease-in-out infinite alternate;
-  transform-origin: center;
-  will-change: transform;
-}
-
-.aurora-drift-reverse {
-  animation: aurora-drift 46s ease-in-out infinite alternate-reverse;
-  transform-origin: center;
-  will-change: transform;
-}

@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { BookOpen, Home, Lock, Settings, Shield } from "lucide-react";
-import { AuroraBackground } from "@/components/layout/AuroraBackground";
 import { LilyMark } from "@/components/floral/Lily";
 import { features } from "@/config/features";
 import { nav, site } from "@/config/site";
@@ -204,7 +203,6 @@ function ScrollToTop() {
 export function Shell() {
   return (
     <>
-      <AuroraBackground />
       <div className="relative z-10 flex min-h-dvh flex-col">
         <a
           href="#main"

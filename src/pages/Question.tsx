@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, Check, Copy, MessageCircle, X } from "lucide-react";
-import { AuroraBackground } from "@/components/layout/AuroraBackground";
 import { Lily, LilyMark } from "@/components/floral/Lily";
 import { FadeIn } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/button";
@@ -555,7 +554,6 @@ function RevealFrame({
 }) {
   return (
     <>
-      <AuroraBackground />
       <div className="paper relative z-10 min-h-dvh overflow-hidden bg-transparent">
         <div className="pointer-events-none absolute -bottom-24 -right-24 opacity-20">
           <Lily size={520} animated />
