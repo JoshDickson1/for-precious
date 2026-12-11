@@ -79,7 +79,7 @@ export function UnlockBloom({
           marginLeft: -circleSize / 2,
           marginTop: -circleSize / 2,
           background:
-            "radial-gradient(circle at 50% 50%, rgba(255,247,251,0.22) 0%, rgba(255,138,210,0.2) 11%, rgba(255,46,154,0.12) 30%, rgba(24,8,17,0.58) 62%, rgba(5,3,6,0.88) 100%)",
+            "radial-gradient(circle at 50% 50%, rgba(255,46,154,0.28) 0%, rgba(255,46,154,0.16) 34%, rgba(255,138,210,0.06) 58%, rgba(255,255,255,0) 78%)",
         }}
         className="absolute rounded-full shadow-[0_0_160px_rgba(255,46,154,0.18)] backdrop-blur-2xl backdrop-saturate-150 will-change-transform"
       />
@@ -117,7 +117,7 @@ export function UnlockBloom({
                   ? { duration: 1.4, ease: "easeInOut" }
                   : { duration: 0.7, ease: [0.4, 0, 0.2, 1] }
             }
-            className="absolute left-0 top-0 -ml-8 -mt-8 flex h-16 w-16 items-center justify-center text-on-accent"
+            className="absolute left-0 top-0 -ml-8 -mt-8 flex h-16 w-16 items-center justify-center text-rose-deep"
           >
             <Heart
               className={`h-16 w-16 fill-current drop-shadow-[0_0_22px_rgba(255,46,154,0.9)] transition-opacity duration-200 ${

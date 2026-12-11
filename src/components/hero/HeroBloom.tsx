@@ -1,5 +1,5 @@
 import { FadeIn } from "@/components/motion/Reveal";
-import { Lily } from "@/components/floral/Lily";
+import { HeartPortrait } from "@/components/floral/HeartPortrait";
 import { HeroButton, HeroEyebrow } from "@/components/hero/shared";
 import type { HeroProps } from "@/components/hero/types";
 
@@ -26,7 +26,7 @@ export function HeroBloom({ greeting, name, today, timezoneLabel, chapterCount }
           </div>
         </FadeIn>
 
-        <div className="grid flex-1 items-center gap-10 py-14 lg:grid-cols-[1fr_0.42fr] lg:gap-16 lg:py-16">
+        <div className="grid flex-1 items-center gap-10 py-14 lg:grid-cols-[1fr_0.62fr] lg:gap-14 lg:py-16">
           <div className="relative">
             <FadeIn delay={0.1}>
               <HeroEyebrow className="text-[#241019]/45">
@@ -45,6 +45,13 @@ export function HeroBloom({ greeting, name, today, timezoneLabel, chapterCount }
               <p className="-mt-1 -rotate-2 font-script text-[clamp(3.4rem,10vw,8.2rem)] leading-[0.9] text-[#9C3560] sm:ml-[18%]">
                 just for you.
               </p>
+            </FadeIn>
+
+            <FadeIn
+              delay={0.35}
+              className="mx-auto mt-8 w-full max-w-[340px] lg:hidden"
+            >
+              <HeartPortrait />
             </FadeIn>
 
             <FadeIn delay={0.4}>
@@ -68,13 +75,9 @@ export function HeroBloom({ greeting, name, today, timezoneLabel, chapterCount }
             </FadeIn>
           </div>
 
-          <FadeIn delay={0.3} className="relative mx-auto hidden w-full max-w-[300px] lg:block">
-            <div className="relative aspect-[3/4] overflow-hidden rounded-t-[999px] border border-[#241019]/12">
-              <div className="absolute inset-0 flex items-end justify-center">
-                <Lily size={360} animated className="h-auto w-[92%]" />
-              </div>
-            </div>
-            <p className="mt-4 text-center font-sans text-[0.56rem] uppercase tracking-[0.3em] text-[#241019]/40">
+          <FadeIn delay={0.3} className="relative mx-auto hidden w-full max-w-[460px] lg:block">
+            <HeartPortrait />
+            <p className="mt-5 text-center font-sans text-[0.56rem] uppercase tracking-[0.3em] text-[#241019]/40">
               since 09.10.2026
             </p>
           </FadeIn>

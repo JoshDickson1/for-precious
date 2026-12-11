@@ -22,6 +22,7 @@ const Question = lazy(() => import("@/pages/Question"));
 
 // V2/V3 — kept as lazy chunks so v1 stays small.
 const LittleThings = lazy(() => import("@/pages/LittleThings"));
+const Gift = lazy(() => import("@/pages/Gift"));
 const MySpace = lazy(() => import("@/pages/MySpace"));
 const Notes = lazy(() => import("@/pages/Notes"));
 const Feelings = lazy(() => import("@/pages/Feelings"));
@@ -117,6 +118,7 @@ export default function App() {
                 <Route index element={<Home />} />
                 <Route path="our-story" element={<Story />} />
                 <Route path="our-story/:slug" element={<Memory />} />
+                <Route path="a-gift" element={<Gift />} />
                 {features.littleThings ? (
                   <Route path="little-things" element={<LittleThings />} />
                 ) : null}

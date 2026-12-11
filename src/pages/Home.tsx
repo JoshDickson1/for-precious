@@ -11,10 +11,9 @@ import {
 } from "lucide-react";
 import { Countdown } from "@/components/Countdown";
 import { EmailSignup } from "@/components/EmailSignup";
-import { MusicPlayer } from "@/components/MusicPlayer";
-import { PerspectiveCta } from "@/components/PerspectiveCta";
+// import { MusicPlayer } from "@/components/MusicPlayer";
+import { IrisCta } from "@/components/IrisCta";
 import { MemoryCard } from "@/components/cards/MemoryCard";
-import { FlowerVideo } from "@/components/floral/FlowerVideo";
 import { Lily } from "@/components/floral/Lily";
 import { LilyGarland } from "@/components/floral/LilyGarland";
 import { Hero } from "@/components/hero";
@@ -92,25 +91,6 @@ export default function Home() {
         timezoneLabel={timezoneLabel}
         chapterCount={publishedMemories.length}
       />
-
-      <Reveal className="mt-2">
-        <section className="relative flex min-h-[340px] items-center overflow-hidden rounded-xl2 border border-line bg-surface sm:min-h-[420px]">
-          <FlowerVideo
-            opacity={0.52}
-            objectPosition="50% 44%"
-            mask="radial-gradient(ellipse at 50% 50%, black 0%, black 38%, transparent 76%)"
-          />
-          <div className="relative w-full px-6 py-16 text-center sm:py-20">
-            <p className="eyebrow">In bloom</p>
-            <p className="mx-auto mt-4 max-w-xl font-display text-[clamp(1.9rem,5vw,3rem)] italic leading-tight text-ink">
-              Everything reminds me of you.
-            </p>
-            <p className="mt-3 font-script text-2xl text-rose-soft sm:text-3xl">
-              even the flowers
-            </p>
-          </div>
-        </section>
-      </Reveal>
 
       <Reveal>
         <section id="today" className="scroll-mt-24">
@@ -257,9 +237,11 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Music section — hidden for now.
       <Reveal className="mt-20">
         <MusicPlayer />
       </Reveal>
+      */}
 
       <Reveal className="mt-20">
         <Countdown />
@@ -288,7 +270,7 @@ export default function Home() {
       ) : null}
 
       <Reveal>
-        <PerspectiveCta />
+        <IrisCta />
       </Reveal>
 
       <Reveal className="mt-20">

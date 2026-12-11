@@ -45,6 +45,7 @@ export const site = {
 export const nav = [
   { to: "/", label: "Home" },
   { to: "/our-story", label: "Our Story" },
+  { to: "/a-gift", label: "A Gift" },
   ...(features.littleThings
     ? [{ to: "/little-things", label: "Little Things" }]
     : []),

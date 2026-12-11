@@ -352,7 +352,7 @@ export function MusicPlayer() {
               </a>
             </div>
 
-            <div className="mt-8 flex items-center gap-3 rounded-xl2 border border-line bg-white/[0.04] px-4 py-3">
+            <div className="mt-8 flex items-center gap-3 rounded-xl2 border border-line bg-blush/30 px-4 py-3">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blush">
                 <Heart className="h-4 w-4 text-rose-deep" strokeWidth={1.8} />
               </span>
@@ -368,7 +368,7 @@ export function MusicPlayer() {
           <div className="space-y-5">
             <div className="rounded-xl2 border border-line bg-surface/80 p-5 shadow-soft backdrop-blur-xl">
               <div className="flex items-start gap-4">
-                <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-line bg-gradient-to-br from-blush via-[#180912] to-[#0B0509]">
+                <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-line bg-gradient-to-br from-blush via-surface to-canvas">
                   <Lily size={64} className="absolute left-0 top-0 opacity-80" />
                   {active.cover ? (
                     <img
@@ -413,7 +413,7 @@ export function MusicPlayer() {
                   type="button"
                   onClick={() => step(-1)}
                   aria-label="Previous song"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white/[0.04] text-ink-muted transition-colors hover:border-rose-soft hover:text-rose-deep"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-blush/30 text-ink-muted transition-colors hover:border-rose-soft hover:text-rose-deep"
                 >
                   <SkipBack className="h-4 w-4" />
                 </button>
@@ -424,7 +424,7 @@ export function MusicPlayer() {
                   type="button"
                   onClick={() => step(1)}
                   aria-label="Next song"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white/[0.04] text-ink-muted transition-colors hover:border-rose-soft hover:text-rose-deep"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-blush/30 text-ink-muted transition-colors hover:border-rose-soft hover:text-rose-deep"
                 >
                   <SkipForward className="h-4 w-4" />
                 </button>
@@ -451,7 +451,7 @@ export function MusicPlayer() {
                         "group flex w-full items-center gap-3 rounded-xl2 border px-3 py-2.5 text-left transition-all duration-300 ease-silk",
                         isActive
                           ? "border-rose/30 bg-blush/70 shadow-soft"
-                          : "border-transparent hover:border-line hover:bg-white/[0.05]",
+                          : "border-transparent hover:border-line hover:bg-blush/40",
                       )}
                     >
                       <span className="w-5 shrink-0 text-right font-sans text-[0.66rem] tabular-nums text-ink-muted">

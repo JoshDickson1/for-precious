@@ -141,8 +141,8 @@ function TunnelCard({
         className={cn(
           "relative h-full w-full overflow-hidden rounded-[18px] border bg-gradient-to-br shadow-lift",
           card.item.hidden
-            ? "border-gold/30 from-[#2A1A08] via-[#1A1008] to-[#0D0805]"
-            : "border-line/80 from-blush via-[#170A11] to-[#0B0509]",
+            ? "border-gold/30 from-[#FFF6DC] via-[#FFFBEF] to-[#FFFDF7]"
+            : "border-line/80 from-blush via-surface to-canvas",
         )}
       >
         <div className="absolute inset-0 flex items-center justify-center">
@@ -282,7 +282,7 @@ export function PerspectiveCta() {
         }
       }}
       className={cn(
-        "relative mt-20 ml-[calc(50%-50vw)] flex w-screen select-none flex-col items-center justify-center overflow-hidden border-y border-line bg-gradient-to-b from-[#160A11]/85 via-[#0E070B]/75 to-[#0A0508]/90 backdrop-blur-sm outline-none focus-visible:ring-2 focus-visible:ring-rose-deep/40",
+        "relative mt-20 ml-[calc(50%-50vw)] flex w-screen select-none flex-col items-center justify-center overflow-hidden border-y border-line bg-gradient-to-b from-blush/70 via-surface/70 to-canvas/90 outline-none focus-visible:ring-2 focus-visible:ring-rose-deep/40",
         reduce ? "min-h-0 px-6 py-16" : "h-[min(68svh,600px)] min-h-[460px]",
       )}
       style={{
@@ -290,8 +290,8 @@ export function PerspectiveCta() {
         transformStyle: "preserve-3d",
       }}
     >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,46,154,0.22)_1px,transparent_1px)] [background-size:26px_26px] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_50%,#000_55%,transparent_100%)] opacity-70" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(255,46,154,0.24)_0%,transparent_68%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,46,154,0.22)_1px,transparent_1px)] [background-size:26px_26px] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_50%,#000_55%,transparent_100%)] opacity-40" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(255,46,154,0.12)_0%,transparent_68%)]" />
       <div className="pointer-events-none absolute h-[46vmin] w-[46vmin] rounded-full border border-rose/15" />
       <div className="pointer-events-none absolute h-[72vmin] w-[72vmin] rounded-full border border-dashed border-line" />
 

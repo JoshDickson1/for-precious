@@ -17,7 +17,7 @@ export function MemoryPlate({ memory, className }: { memory: Memory; className?:
   return (
     <div
       className={cn(
-        "relative isolate overflow-hidden rounded-xl2 border border-line/80 bg-gradient-to-br from-blush via-[#170A11] to-[#0B0509]",
+        "relative isolate overflow-hidden rounded-xl2 border border-line/80 bg-gradient-to-br from-blush via-surface to-canvas",
         className,
       )}
     >
