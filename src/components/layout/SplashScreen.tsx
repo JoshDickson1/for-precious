@@ -4,6 +4,7 @@ import { InfinitySpinner } from "@/components/ui/InfinitySpinner";
 export function SplashScreen({ onDismiss }: { onDismiss?: () => void }) {
   return (
     <motion.div
+      data-splash
       initial={{ opacity: 1, y: 0 }}
       exit={{ y: "-100%" }}
       transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}

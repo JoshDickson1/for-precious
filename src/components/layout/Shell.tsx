@@ -1,7 +1,7 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { BookOpen, Gift, Home, Lock, Settings, Shield } from "lucide-react";
-import { LilyMark } from "@/components/floral/Lily";
+import { HeartMark } from "@/components/floral/HeartMark";
 import { FruitStickerFooter } from "@/components/ui/fruit-sticker-footer";
 import { features } from "@/config/features";
 import { nav } from "@/config/site";
@@ -24,13 +24,11 @@ function Wordmark() {
   return (
     <Link
       to="/"
-      className="group flex items-center gap-2.5"
+      className="group flex items-center rounded-full"
       aria-label="For Precious, home"
     >
-      <LilyMark className="h-5 w-5 text-rose transition-transform duration-500 ease-silk group-hover:rotate-12" />
-      <span className="font-display text-[1.35rem] leading-none tracking-[-0.01em] text-ink">
-        For Precious
-      </span>
+      <HeartMark className="h-[2.15rem] w-[2.15rem] drop-shadow-[0_4px_7px_rgba(74,10,29,0.18)] transition-transform duration-700 ease-silk group-hover:-rotate-6 group-hover:scale-105" />
+      <span className="sr-only">For Precious</span>
     </Link>
   );
 }
@@ -86,11 +84,50 @@ function Footer() {
 }
 
 function MobileNav() {
+  const { pathname } = useLocation();
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const hero = document.querySelector<HTMLElement>("[data-hero]");
+
+    if (!hero) {
+      setVisible(true);
+      return;
+    }
+
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      setVisible(hero.getBoundingClientRect().bottom <= 0);
+    };
+
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [pathname]);
+
   return (
     <nav
-      className="fixed inset-x-3 bottom-3 z-40 md:hidden"
+      className={cn(
+        "fixed inset-x-3 bottom-3 z-40 transition-[transform,opacity] duration-500 ease-silk md:hidden",
+        visible
+          ? "translate-y-0 opacity-100"
+          : "pointer-events-none translate-y-[160%] opacity-0",
+      )}
       style={{ paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))" }}
       aria-label="Main"
+      aria-hidden={!visible}
     >
       <ul className="flex items-center justify-between">
         {mobileNav.map((item) => (
@@ -98,6 +135,7 @@ function MobileNav() {
             <NavLink
               to={item.to}
               end={item.to === "/"}
+              tabIndex={visible ? undefined : -1}
               className={({ isActive }) =>
                 cn(
                   "flex flex-col items-center gap-1 rounded-full border border-transparent py-1.5 text-[0.6rem] tracking-[0.04em] text-ink-muted transition-colors",
@@ -132,6 +170,9 @@ function ScrollToTop() {
 }
 
 export function Shell() {
+  const { pathname } = useLocation();
+  const isHome = pathname === "/";
+
   return (
     <>
       <div className="relative z-10 flex min-h-dvh flex-col">
@@ -145,7 +186,10 @@ export function Shell() {
         <Header />
         <main
           id="main"
-          className="mx-auto w-full max-w-6xl flex-1 px-5 pb-28 pt-0 sm:px-8 md:pb-16"
+          className={cn(
+            "mx-auto w-full max-w-6xl flex-1 px-5 pb-28 pt-0 sm:px-8 md:pb-16",
+            isHome && "-mt-16",
+          )}
         >
           <Outlet />
         </main>

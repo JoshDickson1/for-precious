@@ -74,14 +74,9 @@ export default function Gift() {
         <LittleThings />
       </Chapter>
 
-      <Chapter
-        index="03"
-        eyebrow="Your mystery gift"
-        title="Pick one, Precious"
-        note="No purchase needed, just be you. One pick only — no cheating."
-      >
+      <section className="mt-20">
         <GiftBox />
-      </Chapter>
+      </section>
 
       <Chapter
         index="04"
