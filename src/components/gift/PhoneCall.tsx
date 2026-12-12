@@ -3,13 +3,6 @@ import { Phone, PhoneOff } from "lucide-react";
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 
-const NOTES = [
-  392, 494, 587, 659, 587, 494, 440, 523, 659, 784, 659, 587, 494, 587, 392,
-];
-
-const NOTE_SPACING = 450;
-const DURATION = (NOTES.length - 1) * NOTE_SPACING + 1600;
-
 type Status = "idle" | "talking" | "done";
 
 const LABEL: Record<Status, string> = {
@@ -18,75 +11,61 @@ const LABEL: Record<Status, string> = {
   done: "Call ended",
 };
 
+function formatDuration(total: number) {
+  const minutes = Math.floor(total / 60);
+  const seconds = total % 60;
+  return `${minutes}:${String(seconds).padStart(2, "0")}`;
+}
+
 export function PhoneCall() {
   const [status, setStatus] = useState<Status>("idle");
   const [seconds, setSeconds] = useState(0);
-  const contextRef = useRef<AudioContext | null>(null);
-  const timerRef = useRef<number | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const stop = useCallback((next: "idle" | "done") => {
-    if (timerRef.current !== null) {
-      window.clearTimeout(timerRef.current);
-      timerRef.current = null;
+    const audio = audioRef.current;
+    if (audio) {
+      audio.pause();
+      audio.currentTime = 0;
     }
-    const context = contextRef.current;
-    contextRef.current = null;
-    if (context) void context.close();
+    setSeconds(0);
     setStatus(next);
   }, []);
 
   const answer = useCallback(() => {
-    if (contextRef.current) return;
-
-    const Ctx = window.AudioContext;
-    if (!Ctx) {
-      setStatus("talking");
-      timerRef.current = window.setTimeout(() => stop("done"), DURATION);
-      return;
-    }
-
-    const context = new Ctx();
-    contextRef.current = context;
-    const start = context.currentTime + 0.05;
-
-    NOTES.forEach((frequency, index) => {
-      const oscillator = context.createOscillator();
-      const gain = context.createGain();
-      const at = start + index * (NOTE_SPACING / 1000);
-      oscillator.type = "sine";
-      oscillator.frequency.value = frequency;
-      gain.gain.setValueAtTime(0.0001, at);
-      gain.gain.exponentialRampToValueAtTime(0.16, at + 0.05);
-      gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.9);
-      oscillator.connect(gain).connect(context.destination);
-      oscillator.start(at);
-      oscillator.stop(at + 1);
-    });
-
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.currentTime = 0;
+    setSeconds(0);
     setStatus("talking");
-    timerRef.current = window.setTimeout(() => stop("done"), DURATION);
-  }, [stop]);
-
-  useEffect(() => {
-    if (status !== "talking") {
-      setSeconds(0);
-      return;
-    }
-    const interval = window.setInterval(() => setSeconds((s) => s + 1), 1000);
-    return () => window.clearInterval(interval);
-  }, [status]);
+    void audio.play().catch(() => setStatus("done"));
+  }, []);
 
   useEffect(
     () => () => {
-      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
-      const context = contextRef.current;
-      if (context) void context.close();
+      const audio = audioRef.current;
+      if (!audio) return;
+      audio.pause();
+      audio.currentTime = 0;
     },
     [],
   );
 
   return (
     <div className="relative flex min-h-[280px] flex-col items-center justify-center overflow-hidden rounded-[2rem] bg-[linear-gradient(160deg,#FFF8FB_0%,#FDEBF4_48%,#FADAE9_100%)] px-4 py-14 sm:py-16">
+      <audio
+        ref={audioRef}
+        src="/papi-call.ogg"
+        preload="auto"
+        onTimeUpdate={(event) =>
+          setSeconds(Math.floor(event.currentTarget.currentTime))
+        }
+        onEnded={() => {
+          setSeconds(0);
+          setStatus("done");
+        }}
+        className="hidden"
+      />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute left-1/2 top-1/2 h-44 w-[72%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-rose/10 blur-3xl" />
         <div className="absolute -right-10 -top-10 h-36 w-36 rounded-full bg-white/45 blur-2xl" />
@@ -135,7 +114,7 @@ export function PhoneCall() {
           </p>
           {status === "talking" ? (
             <p className="mt-0.5 font-sans text-[0.62rem] tabular-nums tracking-[0.12em] text-white/45">
-              0:{String(seconds).padStart(2, "0")}
+              {formatDuration(seconds)}
             </p>
           ) : null}
         </div>
@@ -203,7 +182,7 @@ export function PhoneCall() {
       </motion.div>
 
       <p className="relative z-10 mt-5 text-center font-sans text-[0.64rem] uppercase tracking-[0.22em] text-ink-muted/65">
-        A short ring, just for you.
+        A voice note, just for you.
       </p>
 
       <style>{`
