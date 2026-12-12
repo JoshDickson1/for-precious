@@ -17,7 +17,7 @@ type Props = {
   length?: number;
   /** The plain ground behind the text, and the text colour. */
   ground?: string;
-  /** A fixed background for the pinned frame — overrides the scrolling ground. */
+  /** A fixed background for the pinned frame - overrides the scrolling ground. */
   frameBackground?: string;
   ink?: string;
   /** Font weight of the line. */

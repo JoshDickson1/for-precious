@@ -14,6 +14,7 @@ const categoryLabel: Record<Memory["category"], string> = {
 
 const shortLabel: Record<string, string> = {
   "the-organisation": "ADR",
+  "rurban-africa": "Rurban",
   "the-linkedin-plot-twist": "LinkedIn",
   "when-we-met-for-real": "For real",
   "babe-baber": "Babe. Baber.",

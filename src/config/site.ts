@@ -33,7 +33,7 @@ export const site = {
   },
 
   gate: {
-    hint: "the word I gave you — check my last message",
+    hint: "the word I gave you - check my last message",
   },
 
   reveal: {

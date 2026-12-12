@@ -323,7 +323,7 @@ export function PerspectiveCta() {
         </h2>
 
         <p className="mt-5 max-w-[38ch] text-pretty text-[0.92rem] leading-relaxed text-ink-muted">
-          Five chapters, the way it actually happened — and one last page I left
+          Five chapters, the way it actually happened - and one last page I left
           for you to find on your own.
         </p>
 

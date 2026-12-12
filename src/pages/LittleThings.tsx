@@ -91,7 +91,7 @@ export default function LittleThings() {
                 {item.body}
               </p>
               {item.type === "note" ? (
-                <p className="mt-4 font-display text-base italic text-ink-muted">— Papi</p>
+                <p className="mt-4 font-display text-base italic text-ink-muted">- Papi</p>
               ) : null}
               {item.type === "prompt" ? (
                 <Link

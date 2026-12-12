@@ -1,4 +1,4 @@
--- For Precious — hourly scheduler for the daily email.
+-- For Precious - hourly scheduler for the daily email.
 --
 -- Resend does not run recurring jobs, so Supabase calls the dispatch function
 -- once an hour. The function itself decides whether it is 07:00 for each

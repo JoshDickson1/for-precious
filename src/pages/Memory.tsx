@@ -73,32 +73,46 @@ export default function Memory() {
         </div>
 
         {memory.media.length > 0 ? (
-          <div className="mt-12 space-y-6">
-            {memory.media.map((item) => (
-              <figure key={item.src}>
-                {item.type === "image" ? (
-                  <img
-                    src={item.src}
-                    alt={item.alt}
-                    loading="lazy"
-                    className="w-full rounded-xl2 border border-line object-cover"
-                  />
-                ) : (
-                  <video
-                    controls
-                    preload="metadata"
-                    poster={item.poster}
-                    className="w-full rounded-xl2 border border-line"
-                  >
-                    <source src={item.src} />
-                    {item.alt}
-                  </video>
-                )}
-                {item.caption ? (
-                  <figcaption className="mt-2 text-center text-[0.76rem] text-ink-muted">{item.caption}</figcaption>
-                ) : null}
-              </figure>
-            ))}
+          <div className="mt-14">
+            <p className="eyebrow mb-5 text-center">
+              {memory.mediaLabel ?? "From our chats"}
+            </p>
+            <div className="grid items-start gap-5 sm:grid-cols-2">
+              {memory.media.map((item) => (
+                <figure
+                  key={item.src}
+                  className="overflow-hidden rounded-xl2 border border-line bg-surface/80 p-2"
+                >
+                  {item.type === "image" ? (
+                    <a href={item.src} target="_blank" rel="noreferrer" className="block">
+                      <img
+                        src={item.src}
+                        alt={item.alt}
+                        loading="lazy"
+                        decoding="async"
+                        className="mx-auto max-h-[68vh] w-full rounded-[0.85rem] object-contain"
+                      />
+                    </a>
+                  ) : (
+                    <video
+                      controls
+                      playsInline
+                      preload="metadata"
+                      poster={item.poster}
+                      className="w-full rounded-[0.85rem] border border-line"
+                    >
+                      <source src={item.src} />
+                      {item.alt}
+                    </video>
+                  )}
+                  {item.caption ? (
+                    <figcaption className="px-2 pb-1 pt-3 text-center text-[0.76rem] text-ink-muted">
+                      {item.caption}
+                    </figcaption>
+                  ) : null}
+                </figure>
+              ))}
+            </div>
           </div>
         ) : null}
       </div>
@@ -128,15 +142,7 @@ export default function Memory() {
             <span className="mt-2 block font-display text-xl text-ink group-hover:text-rose-deep">{next.title}</span>
           </Link>
         ) : (
-          <Link
-            to="/our-question"
-            className="group rounded-xl2 border border-rose-soft/60 bg-surface p-5 text-right transition-colors hover:border-rose"
-          >
-            <span className="flex items-center justify-end gap-1.5 text-[0.68rem] uppercase tracking-[0.18em] text-ink-muted">
-              One more page <ArrowRight className="h-3 w-3" />
-            </span>
-            <span className="mt-2 block font-display text-xl text-ink group-hover:text-rose-deep">I'd rather you find it</span>
-          </Link>
+          <span />
         )}
       </nav>
     </article>

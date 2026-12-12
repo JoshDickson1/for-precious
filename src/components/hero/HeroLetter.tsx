@@ -4,7 +4,7 @@ import { HeroLink } from "@/components/hero/shared";
 import type { HeroProps } from "@/components/hero/types";
 
 /**
- * Variant 06 — Letter.
+ * Variant 06 - Letter.
  * A quiet split cover: the intro set like a line from a letter on ivory,
  * a deep rose plate with the lily on the other side. No photography.
  */

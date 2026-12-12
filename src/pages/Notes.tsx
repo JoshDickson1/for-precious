@@ -64,7 +64,7 @@ export default function Notes() {
         setStatus("ready");
         setMessage({
           tone: "error",
-          text: "Can't reach your private space right now. Showing the copy saved on this device — nothing is lost.",
+          text: "Can't reach your private space right now. Showing the copy saved on this device - nothing is lost.",
         });
         return;
       }
@@ -433,7 +433,7 @@ export default function Notes() {
             title={notes.length === 0 ? "Nothing here yet." : "Nothing matches that."}
             body={
               notes.length === 0
-                ? "Start with one sentence. It doesn't have to be profound — it just has to be yours."
+                ? "Start with one sentence. It doesn't have to be profound - it just has to be yours."
                 : "Try a different word, or clear the filter."
             }
             action={

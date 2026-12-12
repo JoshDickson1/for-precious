@@ -53,7 +53,7 @@ const tools: Tool[] = [
     to: "/my-space/favourites",
     icon: Bookmark,
     title: "Favourite things",
-    body: "Songs, places, ideas — a shelf that belongs to you.",
+    body: "Songs, places, ideas - a shelf that belongs to you.",
     countKey: "favourites",
     unit: "saved",
     span: "md:col-span-6 lg:col-span-3",
@@ -101,7 +101,7 @@ export default function MySpace() {
       <PageHeader
         eyebrow="My space"
         title={`${greetingFor(parts.hour)}, ${site.her.name}.`}
-        intro="The practical half of all this. Write, check in, plan, collect — whatever today needs."
+        intro="The practical half of all this. Write, check in, plan, collect - whatever today needs."
         aside={<p className="text-[0.78rem] uppercase tracking-[0.18em] text-ink-muted">{longDate(now, site.timezone)}</p>}
       />
 
@@ -126,7 +126,7 @@ export default function MySpace() {
                 <h2 className={cn("font-display text-ink", tool.accent ? "text-3xl" : "text-2xl")}>{tool.title}</h2>
                 <p className="mt-2 max-w-sm text-[0.84rem] leading-relaxed text-ink-muted">{tool.body}</p>
                 <p className="mt-5 text-[0.7rem] uppercase tracking-[0.18em] text-ink-muted/80">
-                  {storageError ? "—" : counts[tool.countKey]} {tool.unit}
+                  {storageError ? "-" : counts[tool.countKey]} {tool.unit}
                 </p>
               </div>
             </Link>
@@ -145,7 +145,7 @@ export default function MySpace() {
                   : "Notes are synced. Everything else lives on this device."}
               </p>
               <p className="mt-1 max-w-lg text-[0.78rem] leading-relaxed text-ink-muted">
-                Notes are safe if you clear your browser. Check-ins, day plans and favourites are still local —
+                Notes are safe if you clear your browser. Check-ins, day plans and favourites are still local -
                 back them up now and then so a new phone doesn't take them with it.
               </p>
             </div>

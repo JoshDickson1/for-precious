@@ -504,7 +504,7 @@ export default function Question() {
               ) : (
                 <>
                   <p className="mt-4 text-[0.84rem] leading-relaxed text-ink-muted">
-                    One thing left — send this to Papi so he has it.
+                    One thing left - send this to Papi so he has it.
                   </p>
                   <div className="mt-4 flex flex-wrap justify-center gap-2">
                     <Button onClick={sendToPapi} disabled={sending}>
@@ -523,7 +523,7 @@ export default function Question() {
                   {sendError ? (
                     <p className="mt-3 text-[0.78rem] leading-relaxed text-ink-muted">
                       Sending isn't connected right now. Copy it and send it to
-                      him directly — he'll be waiting.
+                      him directly - he'll be waiting.
                     </p>
                   ) : null}
                 </>

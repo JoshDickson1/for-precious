@@ -21,6 +21,7 @@ export interface Memory {
   published: boolean;
   cover?: MediaItem;
   media: MediaItem[];
+  mediaLabel?: string;
 }
 
 export type DailyType = "note" | "affirmation" | "prompt" | "discovery";

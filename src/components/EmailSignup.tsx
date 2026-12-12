@@ -61,7 +61,7 @@ export function EmailSignup({ compact = false }: { compact?: boolean }) {
 
       {!backendConfigured ? (
         <p className="mt-3 text-[0.76rem] leading-relaxed text-ink-muted">
-          Email isn't switched on in this build yet — everything else works.
+          Email isn't switched on in this build yet - everything else works.
         </p>
       ) : (
         <p className="mt-3 text-[0.76rem] leading-relaxed text-ink-muted">

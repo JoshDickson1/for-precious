@@ -1,6 +1,6 @@
 # For Precious
 
-A private little world for Precious — a five-chapter story, a daily note, a private notebook, a feelings check-in, a day-plan ritual, a countdown nobody explains, and one last page she has to find herself.
+A private little world for Precious - a five-chapter story, a daily note, a private notebook, a feelings check-in, a day-plan ritual, a countdown nobody explains, and one last page she has to find herself.
 
 Built with React 19, TypeScript, Vite, Tailwind, Motion, Supabase and Resend.
 
@@ -21,7 +21,7 @@ npm run build
 
 ## The passphrase
 
-`VITE_GATE_HASH` is a SHA-256 hash of the passphrase. **If it is missing, the site fails closed** — visitors see a "this door needs a key" screen instead of the site. That is deliberate: a forgotten environment variable must not publish her name and your memories.
+`VITE_GATE_HASH` is a SHA-256 hash of the passphrase. **If it is missing, the site fails closed** - visitors see a "this door needs a key" screen instead of the site. That is deliberate: a forgotten environment variable must not publish her name and your memories.
 
 ```bash
 node -e "console.log(require('crypto').createHash('sha256').update('your phrase').digest('hex'))"
@@ -68,7 +68,7 @@ The story currently publishes five chapters (ADR, LinkedIn, 9 October, Babe/Babe
 - `our-first-video`
 - `the-arcade`
 
-Set `published: true` only when the real details and media are in. **Do not invent memories.** Also missing: the final letter (a draft is in place — rewrite it in your own voice), your notification email, her email address, and a real passphrase.
+Set `published: true` only when the real details and media are in. **Do not invent memories.** Also missing: the final letter (a draft is in place - rewrite it in your own voice), your notification email, her email address, and a real passphrase.
 
 ## Backend setup
 
@@ -84,7 +84,7 @@ Set `published: true` only when the real details and media are in. **Do not inve
 node -e "const c=require('crypto');console.log(c.createHash('sha256').update(('your phrase').trim().toLowerCase()+':for-precious-notes').digest('hex'))"
 ```
 
-All tables have RLS enabled with no policies. The browser cannot read or write them directly — only Edge Functions using the service role can. Do not add public policies for journal-style data. Notes are stored in `public.notes`; every read and write goes through the `notes` function, which checks `SITE_KEY`.
+All tables have RLS enabled with no policies. The browser cannot read or write them directly - only Edge Functions using the service role can. Do not add public policies for journal-style data. Notes are stored in `public.notes`; every read and write goes through the `notes` function, which checks `SITE_KEY`.
 
 ### 2. Deploy the functions
 
@@ -110,7 +110,7 @@ supabase functions deploy
 1. Add `forprecious.love` as a domain in [Resend](https://resend.com) and add the DNS records it gives you.
 2. Wait for verification.
 3. Create an API key and set it as `RESEND_API_KEY`.
-4. Send yourself a test before launch. A failed Resend call makes the site fall back to "copy it and send it yourself" — it does not pretend to succeed.
+4. Send yourself a test before launch. A failed Resend call makes the site fall back to "copy it and send it yourself" - it does not pretend to succeed.
 
 Single opt-in is intentional: she types her own address, gets a welcome email, and every email has a working unsubscribe link.
 
@@ -133,7 +133,7 @@ The job runs hourly and only sends when it is `DAILY_EMAIL_HOUR` in the subscrib
 1. Push to a **private** GitHub repo.
 2. Import into Vercel. Framework preset: Vite. Build: `npm run build`. Output: `dist`.
 3. Add `VITE_SITE_URL`, `VITE_GATE_HASH`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` in Vercel → Settings → Environment Variables. Missing `VITE_GATE_HASH` locks the site; that is the safe failure.
-4. Buy `forprecious.love` (`.mylove` is not a real TLD — `.love` is).
+4. Buy `forprecious.love` (`.mylove` is not a real TLD - `.love` is).
 5. Add the domain in Vercel and point DNS at it. HTTPS is automatic.
 6. Add the same domain to Resend and publish its DNS records.
 7. Test the live URL on her actual phone, not just your laptop.

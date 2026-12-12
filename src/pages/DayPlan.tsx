@@ -111,7 +111,7 @@ export default function DayPlan() {
 
   const shareText = draftPlan
     ? [
-        `My plan — ${readableDate(draftPlan.planDate)}`,
+        `My plan - ${readableDate(draftPlan.planDate)}`,
         "",
         ...draftPlan.tasks.map((task) => `• ${task}`),
         draftPlan.commitments ? `\nCommitments: ${draftPlan.commitments}` : "",
@@ -316,7 +316,7 @@ export default function DayPlan() {
 
               <p className="mt-3 text-center text-[0.72rem] leading-relaxed text-ink-muted">
                 Drafts stay on this device. Nothing is sent until you confirm it.
-                {backendConfigured ? "" : " Sending is offline in this build — you'll get a copy option instead."}
+                {backendConfigured ? "" : " Sending is offline in this build - you'll get a copy option instead."}
               </p>
             </>
           )}

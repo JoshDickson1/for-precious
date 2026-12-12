@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Phone, PhoneOff } from "lucide-react";
+import { Heart, Phone, PhoneOff } from "lucide-react";
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 
@@ -52,7 +52,7 @@ export function PhoneCall() {
   );
 
   return (
-    <div className="relative flex min-h-[280px] flex-col items-center justify-center overflow-hidden rounded-[2rem] bg-[linear-gradient(160deg,#FFF8FB_0%,#FDEBF4_48%,#FADAE9_100%)] px-4 py-14 sm:py-16">
+    <div className="relative flex min-h-[175px] flex-col items-center justify-center overflow-hidden rounded-[1.75rem] bg-[radial-gradient(130%_150%_at_18%_0%,#FFE6F3_0%,#FFB3D6_36%,#FF77B3_70%,#FF4697_100%)] px-3 py-5 shadow-[0_30px_80px_-44px_rgba(194,0,95,0.7)] sm:min-h-[210px] sm:px-8 sm:py-8">
       <audio
         ref={audioRef}
         src="/papi-call.ogg"
@@ -67,9 +67,12 @@ export function PhoneCall() {
         className="hidden"
       />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute left-1/2 top-1/2 h-44 w-[72%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-rose/10 blur-3xl" />
-        <div className="absolute -right-10 -top-10 h-36 w-36 rounded-full bg-white/45 blur-2xl" />
-        <div className="absolute -bottom-12 -left-8 h-32 w-32 rounded-full bg-white/35 blur-2xl" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.42),transparent_38%,rgba(91,0,44,0.16))]" />
+        <div className="absolute left-1/2 top-1/2 h-40 w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/30 blur-3xl" />
+        <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-white/35 blur-2xl" />
+        <div className="absolute -bottom-12 -left-8 h-32 w-32 rounded-full bg-rose-deep/15 blur-2xl" />
+        <Heart className="absolute left-[9%] top-[26%] h-12 w-12 -rotate-12 fill-white/25 text-white/25 sm:h-20 sm:w-20" />
+        <Heart className="absolute right-[8%] top-[10%] h-8 w-8 rotate-12 fill-white/20 text-white/20 sm:bottom-[14%] sm:right-[10%] sm:top-auto sm:h-12 sm:w-12" />
       </div>
 
       <motion.div
@@ -181,7 +184,7 @@ export function PhoneCall() {
         </div>
       </motion.div>
 
-      <p className="relative z-10 mt-5 text-center font-sans text-[0.64rem] uppercase tracking-[0.22em] text-ink-muted/65">
+      <p className="relative z-10 mt-3 text-center font-sans text-[0.64rem] uppercase tracking-[0.22em] text-white/85 sm:mt-4">
         A voice note, just for you.
       </p>
 

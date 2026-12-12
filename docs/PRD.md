@@ -1,4 +1,4 @@
-# For Precious — Product Requirements
+# For Precious - Product Requirements
 
 **Version:** 1.0
 **Status:** Built (V1)
@@ -14,8 +14,8 @@
 A private digital world made for one person. It does three jobs:
 
 1. **Tells the story** of how two people found each other, in five real chapters.
-2. **Gives her something to use** — a notebook, a feelings check-in, a day-plan ritual, a shelf of favourite things, a morning email.
-3. **Asks the question** — a letter and an invitation, reached at the end of the story rather than thrown at her on the first screen.
+2. **Gives her something to use** - a notebook, a feelings check-in, a day-plan ritual, a shelf of favourite things, a morning email.
+3. **Asks the question** - a letter and an invitation, reached at the end of the story rather than thrown at her on the first screen.
 
 The gift is the whole product, not the landing page. If she never opens it again after the question, it has failed. If she opens it on a Tuesday to write down a thought, it has worked.
 
@@ -87,7 +87,7 @@ Jobs to be done:
 
 1. She opens the link and meets a passphrase and a lily, not a wall of love.
 2. The home page greets her by time of day, shows one daily thing, and offers four useful doors.
-3. She reads **Our Story** — five chapters so far, each one a real detail.
+3. She reads **Our Story** - five chapters so far, each one a real detail.
 4. She uses **My Space** for whatever the day needs.
 5. The story ends with: "There's one more page. I'd rather you found it yourself."
 6. **The last page**: a short intro, a letter, the question, an honest set of answers, then a date planner.
@@ -97,7 +97,7 @@ Jobs to be done:
 
 ## 6. Features
 
-### P0 — shipped
+### P0 - shipped
 | Feature | Why it exists |
 | --- | --- |
 | Passphrase gate | Keeps casual visitors out; sets the tone |
@@ -115,13 +115,13 @@ Jobs to be done:
 | Preferences: backup, erase, lock | Honest data controls |
 | Privacy page | Trust, in plain language |
 
-### P1 — designed for, not built
+### P1 - designed for, not built
 - Gratitude prompts as a separate surface.
 - Reading/watch lists beyond favourites.
 - Habit or goal tracking.
 - Richer media galleries.
 
-### P2 — V2
+### P2 - V2
 - Supabase Auth for her.
 - Cloud-synced private notes and favourites.
 - Admin dashboard: schedule notes, add memories, see delivery status.
@@ -138,7 +138,7 @@ Jobs to be done:
 
 **Type:** Cormorant Garamond for display and letter copy; DM Sans for interface, labels and forms. No script fonts in controls.
 
-**Lily:** a custom SVG lily used in the hero arch, dividers, countdown, gate, reveal and email. Always restrained — a signature, not wallpaper.
+**Lily:** a custom SVG lily used in the hero arch, dividers, countdown, gate, reveal and email. Always restrained - a signature, not wallpaper.
 
 **Motion:** 0.5–0.9s editorial easing, staggered reveals, gentle card lift, staged reveal transitions. Full `prefers-reduced-motion` support. No autoplay audio.
 

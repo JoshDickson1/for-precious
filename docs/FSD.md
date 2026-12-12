@@ -1,4 +1,4 @@
-# For Precious — Functional Specification
+# For Precious - Functional Specification
 
 **Version:** 1.0 (matches the current codebase)
 **Companion:** `docs/PRD.md`
@@ -98,7 +98,7 @@ Database `for-precious`, version 1.
 | `feelings` | id | `by-created` |
 | `plans` | id | `by-date` |
 | `favourites` | id | `by-created` |
-| `meta` | key | — (`reveal-response` lives here) |
+| `meta` | key | - (`reveal-response` lives here) |
 
 API (`src/lib/storage.ts`): `listNotes`, `saveNote` (upsert), `cacheNotes`, `markNoteSynced`, `deleteNote`, `listFeelings`, `saveFeeling`, `deleteFeeling`, `listPlans`, `savePlan`, `listFavourites`, `saveFavourite`, `deleteFavourite`, `getMeta/setMeta`, `getRevealResponse/setRevealResponse`, `exportLocalData`, `clearLocalData`.
 
@@ -184,7 +184,7 @@ State machine: `intro → why → letter → question → (answer | plan) → do
 
 ## 7. API contracts
 
-All functions: `POST`, JSON, CORS preflight supported, no JWT verification (`verify_jwt = false`), rate-limited, and validated with Zod. Never trust client `shared: true` alone — the server stores only what the schema allows and treats every write as an intentional share.
+All functions: `POST`, JSON, CORS preflight supported, no JWT verification (`verify_jwt = false`), rate-limited, and validated with Zod. Never trust client `shared: true` alone - the server stores only what the schema allows and treats every write as an intentional share.
 
 ### `subscribe`
 ```json
@@ -286,9 +286,9 @@ Every message includes `List-Unsubscribe` and `List-Unsubscribe-Post: One-Click`
 | Feelings | Prompt for first check-in | Inline error, data preserved | Button label change |
 | Day plan | No-plans card | Copy fallback; draft saved | "Sending…" |
 | Favourites | Add-first CTA | Storage blocked copy | "Opening the shelf…" |
-| Story | — (content is static) | — | — |
-| Email | — | Human message, form retained | "Adding you…" |
-| Reveal | — | Copy fallback, never fake success | "Sending…" |
+| Story | - (content is static) | - | - |
+| Email | - | Human message, form retained | "Adding you…" |
+| Reveal | - | Copy fallback, never fake success | "Sending…" |
 
 No `alert()` or `confirm()` in production paths. Two-step inline confirmations are used for destructive actions.
 

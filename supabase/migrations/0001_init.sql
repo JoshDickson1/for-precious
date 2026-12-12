@@ -1,4 +1,4 @@
--- For Precious — initial schema
+-- For Precious - initial schema
 -- All tables are service-role only. RLS is enabled with no policies on purpose:
 -- the browser uses the anon key to call Edge Functions, never the tables directly.
 

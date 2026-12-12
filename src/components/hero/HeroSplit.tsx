@@ -4,7 +4,7 @@ import { HeroEyebrow, HeroLink } from "@/components/hero/shared";
 import type { HeroProps } from "@/components/hero/types";
 
 /**
- * Variant 02 — Split.
+ * Variant 02 - Split.
  * A two-panel editorial cover: rose field on the left, deep ink on the right,
  * with the display serif running across the seam. Inspired by the crimson
  * petals reference, with the lily standing in for the photograph.
@@ -28,7 +28,7 @@ export function HeroSplit({ greeting, name, today, timezoneLabel, chapterCount }
           <div className="py-14 sm:py-20 lg:py-16">
             <FadeIn delay={0.12}>
               <HeroEyebrow tone="on-dark" className="text-white/60">
-                {greeting}, {name} — {timezoneLabel}
+                {greeting}, {name} - {timezoneLabel}
               </HeroEyebrow>
             </FadeIn>
 

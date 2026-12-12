@@ -20,7 +20,7 @@ import NotFound from "@/pages/NotFound";
 const Memory = lazy(() => import("@/pages/Memory"));
 const Question = lazy(() => import("@/pages/Question"));
 
-// V2/V3 — kept as lazy chunks so v1 stays small.
+// V2/V3 - kept as lazy chunks so v1 stays small.
 const LittleThings = lazy(() => import("@/pages/LittleThings"));
 const Gift = lazy(() => import("@/pages/Gift"));
 const MySpace = lazy(() => import("@/pages/MySpace"));

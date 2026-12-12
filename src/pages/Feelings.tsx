@@ -113,7 +113,7 @@ export default function Feelings() {
 
   const shareText = feeling
     ? [
-        `How I'm feeling — ${new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long" })}`,
+        `How I'm feeling - ${new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long" })}`,
         `Feeling: ${titleCase(feeling)} (${intensity}/5)`,
         reflection.trim() ? `What's on my mind: ${reflection.trim()}` : "",
         tagList.length ? `Tags: ${tagList.join(", ")}` : "",
@@ -137,7 +137,7 @@ export default function Feelings() {
       <PageHeader
         eyebrow="My space · Check-in"
         title="How are you, actually?"
-        intro="Not the version you give when someone asks in passing. The real one. Keep it here, or send it to me — your call, always."
+        intro="Not the version you give when someone asks in passing. The real one. Keep it here, or send it to me - your call, always."
         aside={<HeartPulse className="h-6 w-6 text-rose" strokeWidth={1.4} />}
       />
 
@@ -288,7 +288,7 @@ export default function Feelings() {
 
               <p className="mt-3 text-center text-[0.72rem] leading-relaxed text-ink-muted">
                 Keeping it is the default. Sending always shows you the message first.
-                {backendConfigured ? "" : " Sending is offline in this build — you'll get a copy option instead."}
+                {backendConfigured ? "" : " Sending is offline in this build - you'll get a copy option instead."}
               </p>
             </>
           )}

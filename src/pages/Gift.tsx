@@ -26,7 +26,7 @@ function Chapter({
       <Reveal>
         <div className="mb-8 max-w-xl">
           <p className="eyebrow mb-2">
-            {index} — {eyebrow}
+            {index} - {eyebrow}
           </p>
           <h2 className="font-display text-display-md text-balance text-ink">
             {title}
@@ -82,7 +82,7 @@ export default function Gift() {
       <Chapter
         index="04"
         eyebrow="A moment with me"
-        title="Pick up, Baber."
+        title="Pick up, Babbbeeee."
         note="I have a few things I'd rather tell you than type. Answer when you're ready."
       >
         <PhoneCall />

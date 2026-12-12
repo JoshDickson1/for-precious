@@ -51,7 +51,7 @@ export function unlock(): void {
   try {
     sessionStorage.setItem(STORAGE_KEY, String(Date.now() + SESSION_HOURS * 3600 * 1000));
   } catch {
-    /* session storage unavailable — gate will re-ask on reload */
+    /* session storage unavailable - gate will re-ask on reload */
   }
 }
 

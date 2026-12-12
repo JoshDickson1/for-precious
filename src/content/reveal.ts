@@ -4,7 +4,7 @@ export const introStages = [
     eyebrow: "You found it",
     title: "This part wasn't on the tour.",
     paragraphs: [
-      "Everything before this — the notes, the little things, the story — was me warming up.",
+      "Everything before this - the notes, the little things, the story - was me warming up.",
       "This is the part I actually wanted to say. Take your time.",
     ],
   },
@@ -23,7 +23,7 @@ export const letter = {
   greeting: "Precious,",
   paragraphs: [
     "Somewhere between ADR and LinkedIn and the first time I saw you on the ninth of October, you stopped being someone I was talking to and became someone I was planning around. I don't think you noticed it happening. I did.",
-    "You get me. Not the polished version — the actual one. You also tease me like it's a sport, and I have decided I like that about you more than I should.",
+    "You get me. Not the polished version - the actual one. You also tease me like it's a sport, and I have decided I like that about you more than I should.",
     "I don't want to be casual about you. I want to be deliberate. I want to show up on time, with a plan and a terrible joke, and stay after the joke lands badly.",
     "So I'm going to stop hiding behind all this design and ask you properly.",
   ],
@@ -35,7 +35,7 @@ export const question = {
   eyebrow: "The actual question",
   title: "Will you go out with me?",
   subtitle:
-    "Officially. On purpose. With a date in the calendar and everything. You can bring the attitude — I've already accounted for it.",
+    "Officially. On purpose. With a date in the calendar and everything. You can bring the attitude - I've already accounted for it.",
 } as const;
 
 export const answerCopy = {
@@ -49,7 +49,7 @@ export const answerCopy = {
   },
   no: {
     title: "That's okay.",
-    body: "Thank you for reading all of it — I know it was a lot. This little world stays yours either way.",
+    body: "Thank you for reading all of it - I know it was a lot. This little world stays yours either way.",
   },
 } as const;
 

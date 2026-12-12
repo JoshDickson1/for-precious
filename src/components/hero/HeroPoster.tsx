@@ -3,7 +3,7 @@ import { HeroEyebrow, HeroLink, greetingLines } from "@/components/hero/shared";
 import type { HeroProps } from "@/components/hero/types";
 
 /**
- * Variant 01 — Poster.
+ * Variant 01 - Poster.
  * A saturated rose field, oversized grotesk, and the gate's script for her name.
  * Inspired by the bold single-colour poster references.
  */
@@ -30,7 +30,7 @@ export function HeroPoster({ greeting, name, today, timezoneLabel, chapterCount 
         <div className="flex flex-1 flex-col justify-center py-14 sm:py-20">
           <FadeIn delay={0.12}>
             <HeroEyebrow tone="on-dark" className="text-white/55">
-              {greeting} — she's home
+              {greeting} - she's home
             </HeroEyebrow>
           </FadeIn>
 
@@ -54,7 +54,7 @@ export function HeroPoster({ greeting, name, today, timezoneLabel, chapterCount 
         <FadeIn delay={0.4}>
           <div className="grid gap-7 border-t border-white/15 pt-6 sm:grid-cols-[1.1fr_0.7fr_auto] sm:items-end sm:gap-10">
             <p className="max-w-sm text-pretty text-[0.92rem] leading-relaxed text-white/75">
-              There's a little world here I made just for you — our story so far, a small
+              There's a little world here I made just for you - our story so far, a small
               note for today, and one page I hope you find on your own. Look around. I'll
               wait.
             </p>

@@ -34,7 +34,7 @@ const typeLabels: Record<string, string> = {
   discovery: "A small discovery",
 };
 
-// V2 — My Space cards. Hidden while features.mySpace is off.
+// V2 - My Space cards. Hidden while features.mySpace is off.
 const quickActions = [
   {
     to: "/my-space/notes",
@@ -113,7 +113,7 @@ export default function Home() {
 
                 {item.type === "note" ? (
                   <p className="mt-5 font-display text-lg italic text-rose-deep">
-                    — Papi
+                    - Papi
                   </p>
                 ) : null}
 
@@ -243,7 +243,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Music section — hidden for now.
+      {/* Music section - hidden for now.
       <Reveal className="mt-20">
         <MusicPlayer />
       </Reveal>
@@ -286,7 +286,7 @@ export default function Home() {
             “You're my favourite notification, {site.her.name}.”
           </p>
           <p className="mt-3 text-[0.72rem] uppercase tracking-[0.2em] text-ink-muted">
-            — Papi
+            - Papi
           </p>
         </div>
       </Reveal>

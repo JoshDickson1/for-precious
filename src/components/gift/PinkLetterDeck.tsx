@@ -18,7 +18,7 @@ const LETTERS: Letter[] = [
     eyebrow: "Before you begin",
     title: "A little something, for you.",
     paragraphs: [
-      "Hi, Baber.",
+      "Hey Baby.",
       "I wanted to make something that was a little more personal than the usual gifts. Something you could come back to, explore at your own pace, and hopefully smile at whenever you do.",
       "There are things I have said, things I probably haven't said enough, and little moments that have stayed with me. I gathered some of them here.",
       "Nothing complicated. Just a few pieces of my heart, put together for someone who has become rather important to it.",

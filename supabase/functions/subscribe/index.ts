@@ -90,7 +90,7 @@ Deno.serve(async (req) => {
         eyebrow: "One email, then quiet",
         heading: "You're on the list, sunshine.",
         paragraphs: [
-          "From tomorrow morning, one short note lands here — usually before your day gets loud.",
+          "From tomorrow morning, one short note lands here - usually before your day gets loud.",
           "It'll always link back to your little world. Nothing else, no clever marketing, no list-sharing.",
           "And if you ever want it to stop, the link is at the bottom of every email. One tap.",
         ],

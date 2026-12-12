@@ -50,7 +50,7 @@ export default function Unsubscribe() {
           <p className="mt-3 max-w-sm text-[0.9rem] leading-relaxed text-ink-muted">
             {token
               ? "One tap and they stop. No questions, no guilt trip, no 'are you sure' loop."
-              : "Open the unsubscribe link at the bottom of the email instead — it carries the right key."}
+              : "Open the unsubscribe link at the bottom of the email instead - it carries the right key."}
           </p>
 
           {token ? (

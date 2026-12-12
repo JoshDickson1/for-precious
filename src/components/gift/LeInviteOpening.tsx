@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
 /*
-Le Invite — scroll to unwrap, envelope opening and printed vellum lift.
+Le Invite - scroll to unwrap, envelope opening and printed vellum lift.
 Texture credits: Paper001 by ambientCG, CC0 (https://ambientcg.com/view?id=Paper001).
 Crepe Satin by colormass / Rico Cilliers, CC0 (https://polyhaven.com/a/crepe_satin).
 Logo artwork is embedded. Paper maps load from the author-approved asset URLs and satin maps from the original Poly Haven CDN. The texture files and paper filter are retained without recompression.

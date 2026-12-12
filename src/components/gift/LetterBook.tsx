@@ -44,7 +44,7 @@ const SPREADS: Spread[] = [
       "Looking back at how we got here, with all our unexpected turns and even our ups and downs, I’m glad we found our way to each other.",
       "I think there’s something beautiful about two people choosing to keep discovering each other. I’m particularly glad I got to discover you, Baber.",
     ],
-    signoff: "Funny how a stranger became my favourite person. — Your Batman.",
+    signoff: "Funny how a stranger became my favourite person. - Your Batman.",
   },
 ];
 
@@ -81,7 +81,7 @@ export function LetterBook() {
 
         <div className="relative [perspective:1800px]">
           <div className="relative grid grid-cols-2 overflow-hidden rounded-[1.7rem] shadow-[0_36px_80px_-34px_rgba(43,10,20,0.6)] [transform:rotateX(5deg)]">
-            {/* Left page — the letter */}
+            {/* Left page - the letter */}
             <div className="relative bg-[#FBF4E9] px-4 py-7 sm:px-10 sm:py-12">
               <div
                 aria-hidden="true"
@@ -129,7 +129,7 @@ export function LetterBook() {
               </div>
             </div>
 
-            {/* Right page — the chapter marker */}
+            {/* Right page - the chapter marker */}
             <div
               role={done ? undefined : "button"}
               tabIndex={done ? undefined : 0}

@@ -4,7 +4,7 @@ import { HeroEyebrow, HeroLink } from "@/components/hero/shared";
 import type { HeroProps } from "@/components/hero/types";
 
 /**
- * Variant 04 — Arch.
+ * Variant 04 - Arch.
  * A single lit doorway, a lily inside it, and the headline kept to the right.
  * Inspired by the jewellery-house reference; no photography, no glow.
  */
@@ -49,7 +49,7 @@ export function HeroArch({ greeting, name, today, timezoneLabel, chapterCount }:
           <div>
             <FadeIn delay={0.1}>
               <HeroEyebrow tone="on-dark" className="text-white/50">
-                {greeting} — welcome back
+                {greeting} - welcome back
               </HeroEyebrow>
             </FadeIn>
 

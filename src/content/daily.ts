@@ -4,7 +4,7 @@ import { hashString } from "@/lib/date";
 const notes: DailyItem[] = [
   { id: "n01", type: "note", body: "You added me on LinkedIn like it was a normal Tuesday. It was not a normal Tuesday." },
   { id: "n02", type: "note", body: "I had your number for a while and did nothing with it. Then you found me first. I still think about that." },
-  { id: "n03", type: "note", body: "\"Babe.\" — \"Baber.\" That's the whole conversation. That's the whole relationship." },
+  { id: "n03", type: "note", body: "\"Babe.\" - \"Baber.\" That's the whole conversation. That's the whole relationship." },
   { id: "n04", type: "note", body: "You tease me like it's your full-time job. I've decided to keep employing you." },
   { id: "n05", type: "note", body: "The way you get me without me explaining is the scariest, best thing about us." },
   { id: "n06", type: "note", body: "Sunshine, if today is heavy, do less. I'll still be here at the end of it." },

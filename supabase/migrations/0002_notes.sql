@@ -1,4 +1,4 @@
--- For Precious — private notes
+-- For Precious - private notes
 -- Notes are stored server-side so clearing Safari can't erase them.
 -- The browser never touches this table directly: all reads and writes go through
 -- the `notes` Edge Function, which checks the site key.

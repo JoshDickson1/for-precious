@@ -24,8 +24,8 @@ export function IrisCta() {
             A whole world, built around you.
           </h3>
           <p className="mt-5 max-w-[28rem] text-[17px] leading-[25px] text-white/80">
-            It started as one small thought of you. Everything else — the
-            pages, the notes, the little things — grew from there.
+            It started as one small thought of you. Everything else - the
+            pages, the notes, the little things - grew from there.
           </p>
         </div>
       </IrisScroll>

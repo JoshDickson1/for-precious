@@ -80,7 +80,7 @@ function LineReveal({ children, delay = 0 }: { children: ReactNode; delay?: numb
 }
 
 /**
- * Variant 05 — Bloom.
+ * Variant 05 - Bloom.
  * Big, unapologetic grotesk on ivory, with the gate script laid over it.
  * The type is the image; the lily is only a signature.
  */
@@ -103,7 +103,7 @@ export function HeroBloom({ name, chapterCount }: HeroProps) {
           <div className="relative">
             <BloomReveal delay={0.05} y={8} blur={3}>
               <HeroEyebrow className="text-[#241019]/45">
-                A little world — {chapterCount} chapters so far
+                A little world - {chapterCount} chapters so far
               </HeroEyebrow>
             </BloomReveal>
 

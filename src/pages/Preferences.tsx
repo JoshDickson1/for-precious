@@ -105,7 +105,7 @@ export default function Preferences() {
             <EmailSignup compact />
           </div>
           <div className="mt-5 border-t border-line pt-4 text-[0.76rem] leading-relaxed text-ink-muted">
-            <p>Want to pause or stop them? Use the link at the bottom of any email — it works immediately.</p>
+            <p>Want to pause or stop them? Use the link at the bottom of any email - it works immediately.</p>
             <Link to="/privacy" className="mt-2 inline-block font-medium text-rose-deep">
               Read the privacy note
             </Link>
@@ -118,7 +118,7 @@ export default function Preferences() {
             <h2 className="font-display text-2xl text-ink">Your things, and this device</h2>
           </div>
           <p className="mt-2 text-[0.86rem] leading-relaxed text-ink-muted">
-            Notes are synced to your private space. Check-ins, plans and favourites stay in this browser — they
+            Notes are synced to your private space. Check-ins, plans and favourites stay in this browser - they
             don't follow you to another phone.
           </p>
 
