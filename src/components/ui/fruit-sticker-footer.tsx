@@ -180,8 +180,11 @@ export function FruitStickerFooter() {
             </p>
           </div>
 
-          <div className="relative mt-12 flex flex-col gap-5 border-t border-white/10 pt-6 text-[0.8rem] md:flex-row md:items-center md:justify-between">
-            <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <div className="relative mt-12 flex flex-col gap-6 border-t border-white/10 pt-6 text-[0.8rem] md:flex-row md:items-center md:justify-between">
+            <nav
+              aria-label="Footer"
+              className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 md:justify-start"
+            >
               {nav.map((item) => (
                 <Link
                   key={item.to}
@@ -198,7 +201,7 @@ export function FruitStickerFooter() {
                 Privacy
               </Link>
             </nav>
-            <div className="flex items-center gap-5">
+            <div className="flex items-center justify-between gap-5">
               <button
                 type="button"
                 onClick={lockDevice}
@@ -213,7 +216,7 @@ export function FruitStickerFooter() {
             </div>
           </div>
 
-          <div className="relative mt-6 flex flex-col items-center gap-1 text-[0.7rem] text-white/45 sm:flex-row sm:justify-between">
+          <div className="relative mt-6 flex items-center justify-between gap-3 text-[0.7rem] text-white/45">
             <p>
               Made for {site.her.name}, by {site.him.name}.
             </p>

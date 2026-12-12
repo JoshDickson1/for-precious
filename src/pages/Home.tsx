@@ -13,7 +13,7 @@ import { Countdown } from "@/components/Countdown";
 import { EmailSignup } from "@/components/EmailSignup";
 // import { MusicPlayer } from "@/components/MusicPlayer";
 import { IrisCta } from "@/components/IrisCta";
-import { MemoryCard } from "@/components/cards/MemoryCard";
+import { ChapterFolder } from "@/components/cards/ChapterFolder";
 import { Lily } from "@/components/floral/Lily";
 import { LilyGarland } from "@/components/floral/LilyGarland";
 import { Hero } from "@/components/hero";
@@ -202,19 +202,25 @@ export default function Home() {
 
       <section className="mt-20">
         <Reveal>
-          <div className="mb-7 flex items-end justify-between gap-4">
-            <div>
+          <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-xl">
               <p className="eyebrow mb-2">Our story</p>
-              <h2 className="font-display text-display-md text-ink">
-                How we got here
+              <h2 className="font-display text-display-md text-balance text-ink">
+                How we met
               </h2>
+              <p className="mt-2 font-script text-[1.9rem] leading-none text-rose-deep/90">
+                and everything after.
+              </p>
+              <p className="mt-4 max-w-md text-pretty text-[0.9rem] leading-relaxed text-ink-muted">
+                Three chapters I keep coming back to. The rest is still ours to write.
+              </p>
             </div>
             <Link
               to="/our-story"
-              className="hidden text-[0.8rem] text-ink-muted transition-colors hover:text-rose-deep sm:block"
+              className="hidden shrink-0 items-center gap-2 rounded-full border border-line bg-surface/70 px-4 py-2 text-[0.76rem] font-medium text-rose-deep shadow-soft transition-colors hover:border-rose-soft hover:bg-blush/50 sm:inline-flex"
             >
               All {publishedMemories.length} chapters{" "}
-              <ArrowUpRight className="inline h-3.5 w-3.5" />
+              <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           </div>
         </Reveal>
@@ -222,7 +228,7 @@ export default function Home() {
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {publishedMemories.slice(0, 3).map((memory, index) => (
             <Reveal key={memory.slug} delay={index * 0.07}>
-              <MemoryCard memory={memory} compact />
+              <ChapterFolder memory={memory} index={index} variant="home" />
             </Reveal>
           ))}
         </div>
@@ -232,7 +238,7 @@ export default function Home() {
             to="/our-story"
             className={buttonVariants({ variant: "secondary", size: "md" })}
           >
-            Read all {publishedMemories.length} chapters
+            Open every chapter
           </Link>
         </div>
       </section>

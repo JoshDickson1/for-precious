@@ -1,15 +1,10 @@
 import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { LetterBook } from "@/components/gift/LetterBook";
+import { PinkLetterDeck } from "@/components/gift/PinkLetterDeck";
 import { LittleThings } from "@/components/gift/LittleThings";
 import { GiftBox } from "@/components/gift/GiftBox";
-import { FutureLetter } from "@/components/gift/FutureLetter";
 import { PhoneCall } from "@/components/gift/PhoneCall";
-import { LilyMark } from "@/components/floral/Lily";
 import { Reveal } from "@/components/motion/Reveal";
-import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/config/site";
 
 function Chapter({
@@ -60,16 +55,16 @@ export default function Gift() {
         index="01"
         eyebrow="Our beginning"
         title="The girl underneath the mystery"
-        note="Turn the pages. It’s short, I promise."
+        note="Five letters from the book, the envelope, and what’s ahead. Take your time."
       >
-        <LetterBook />
+        <PinkLetterDeck />
       </Chapter>
 
       <Chapter
         index="02"
         eyebrow="The little things"
         title="Everything I notice"
-        note="A few of the small things that make you, you. And a letter under the envelope."
+        note="A few of the small things that make you, you. The letter now lives with the others above."
       >
         <LittleThings />
       </Chapter>
@@ -80,15 +75,6 @@ export default function Gift() {
 
       <Chapter
         index="04"
-        eyebrow="All the things ahead"
-        title="The rest of the story"
-        note="What I hope still happens. No rush on any of it."
-      >
-        <FutureLetter />
-      </Chapter>
-
-      <Chapter
-        index="05"
         eyebrow="One phone call"
         title="Pick up, Baber"
         note="Press answer. It rings for you."
@@ -96,7 +82,7 @@ export default function Gift() {
         <PhoneCall />
       </Chapter>
 
-      <Reveal className="mt-20">
+      {/* <Reveal className="mt-20">
         <div className="relative overflow-hidden rounded-xl2 border border-line bg-gradient-to-br from-blush via-surface to-canvas px-6 py-12 text-center sm:px-10 sm:py-14">
           <LilyMark className="mx-auto h-7 w-7 text-rose" />
           <p className="eyebrow mt-4">One last thing</p>
@@ -114,7 +100,7 @@ export default function Gift() {
             </Link>
           </div>
         </div>
-      </Reveal>
+      </Reveal> */}
     </div>
   );
 }

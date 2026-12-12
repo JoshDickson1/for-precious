@@ -22,9 +22,8 @@ export const site = {
   timezone: "Africa/Lagos",
 
   countdown: {
-    startedAt: "2026-10-21T00:00:00+01:00",
-    targetAt: "2026-12-21T00:00:00+01:00",
-    caption: "no questions. just trust me.",
+    startedAt: "2026-10-30T00:00:00+01:00",
+    caption: "and every second after this is ours.",
   },
 
   email: {

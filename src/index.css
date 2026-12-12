@@ -113,6 +113,41 @@
   .link-underline:hover {
     background-size: 100% 1px;
   }
+
+  .chapter-folder {
+    --gf-ink: #4d0a2d;
+    --gf-ink-soft: rgba(122, 0, 60, 0.55);
+  }
+
+  .chapter-folder .gf-back {
+    background:
+      radial-gradient(130% 130% at 16% 0%, #fff8fc 0%, #ffd9e9 34%, #ffa8cf 64%, #ef1a88 100%);
+  }
+
+  .chapter-folder .gf-tint {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 214, 233, 0.58) 46%, rgba(255, 240, 247, 0.94) 100%);
+  }
+
+  .chapter-folder .gf-title {
+    @apply font-display font-medium tracking-[-0.02em];
+    font-size: 1.2rem;
+  }
+
+  .chapter-folder .gf-meta {
+    @apply font-sans uppercase tracking-[0.16em];
+    font-size: 0.78rem;
+  }
+
+  .chapter-folder .gf-sheet-name {
+    @apply font-sans font-medium;
+    font-size: 0.8rem;
+  }
+
+  .chapter-folder .gf-sheet-meta {
+    @apply font-sans uppercase tracking-[0.14em];
+    font-size: 0.66rem;
+  }
 }
 
 @layer utilities {

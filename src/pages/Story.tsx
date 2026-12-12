@@ -1,10 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
-import { MemoryPlate } from "@/components/cards/MemoryCard";
-import { LilyGarland } from "@/components/floral/LilyGarland";
-import { PageHeader } from "@/components/layout/PageHeader";
-import { Reveal } from "@/components/motion/Reveal";
-import { buttonVariants } from "@/components/ui/button";
+import { ChapterFolder } from "@/components/cards/ChapterFolder";
 import { publishedMemories } from "@/content/memories";
 import { memoryDate } from "@/lib/date";
 import type { Memory } from "@/types";
@@ -18,98 +13,68 @@ const categoryLabel: Record<Memory["category"], string> = {
 
 export default function Story() {
   return (
-    <div>
-      <PageHeader
-        eyebrow="Our story"
-        title="Everything that led to you."
-        intro="No dramatisation, no invented details. Just the parts I can point at — and a few I'm still writing down."
-        aside={
-          <div className="text-right">
-            <p className="font-display text-4xl italic text-rose-deep/80">
-              {String(publishedMemories.length).padStart(2, "0")}
-              <span className="ml-2 font-sans text-[0.6rem] uppercase tracking-[0.22em] text-ink-muted">
-                chapters
-              </span>
-            </p>
-            <p className="mt-1 font-script text-xl text-rose-soft/80">
-              and counting
-            </p>
-          </div>
-        }
-      />
+    <div className="grid gap-14 pt-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
+      {/* Left: one big statement, pinned while the list scrolls */}
+      <header className="lg:sticky lg:top-24 lg:self-start">
+        <h1 className="font-display text-[clamp(3.6rem,9.5vw,8.5rem)] leading-[0.88] tracking-[-0.035em] text-ink">
+          Our story,
+          <br />
+          <span className="italic text-rose-deep">so far.</span>
+        </h1>
 
-      <ol className="mt-4">
+        <p className="mt-9 max-w-[24ch] text-balance text-xl leading-snug text-ink-muted">
+          Only what really happened. The rest gets added as it does.
+        </p>
+
+        <p className="mt-12 font-display text-lg text-ink-muted">
+          <span className="text-3xl italic tabular-nums text-rose-deep">
+            {publishedMemories.length}
+          </span>{" "}
+          {publishedMemories.length === 1 ? "chapter" : "chapters"} written
+        </p>
+      </header>
+
+      {/* Right: a contents page. Each row is one link, nothing repeated. */}
+      <ol className="border-t border-ink">
         {publishedMemories.map((memory, index) => {
           const date = memoryDate(memory.date, memory.datePrecision);
           return (
-            <Reveal key={memory.slug} delay={Math.min(index * 0.05, 0.25)}>
-              <li className="group grid gap-5 border-b border-line py-9 sm:grid-cols-[110px_1fr] sm:gap-8 lg:grid-cols-[110px_1fr_220px] lg:items-center">
-                <div className="flex items-baseline gap-3 sm:block">
-                  <p className="font-display text-[2.4rem] leading-none text-rose-soft transition-colors group-hover:text-rose">
-                    {String(memory.order).padStart(2, "0")}
-                  </p>
-                  <p className="eyebrow sm:mt-2">
-                    {date ?? categoryLabel[memory.category]}
-                  </p>
-                </div>
+            <li
+              key={memory.slug}
+              className="group relative grid grid-cols-[3rem_minmax(0,1fr)] gap-x-5 border-b border-line py-8 sm:grid-cols-[4rem_minmax(0,1fr)] xl:grid-cols-[4rem_minmax(0,1fr)_150px] xl:items-center"
+            >
+              <span className="pt-1.5 font-display text-2xl italic tabular-nums text-rose-deep sm:text-3xl">
+                {String(memory.order).padStart(2, "0")}
+              </span>
 
-                <div className="max-w-xl">
+              <div>
+                <p className="text-sm text-ink-muted">
+                  {date ?? categoryLabel[memory.category]}
+                </p>
+                <h2 className="mt-1.5 text-balance font-display text-[1.8rem] leading-[1.08] tracking-[-0.01em] text-ink transition-colors duration-300 group-hover:text-rose-deep sm:text-[2.2rem]">
                   <Link
                     to={`/our-story/${memory.slug}`}
-                    className="inline-block"
+                    className="after:absolute after:inset-0 after:content-['']"
                   >
-                    <h2 className="font-display text-[1.9rem] leading-tight text-ink transition-colors group-hover:text-rose-deep sm:text-[2.2rem]">
-                      {memory.title}
-                    </h2>
+                    {memory.title}
                   </Link>
-                  <p className="mt-2.5 text-pretty text-[0.92rem] leading-relaxed text-ink-muted">
-                    {memory.summary}
-                  </p>
-                  <Link
-                    to={`/our-story/${memory.slug}`}
-                    className="mt-4 inline-flex items-center gap-1.5 text-[0.78rem] font-medium text-rose-deep"
-                  >
-                    Read the chapter
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-                  </Link>
-                </div>
+                </h2>
+                <p className="mt-3 max-w-[46ch] text-pretty text-base leading-relaxed text-ink-muted">
+                  {memory.summary}
+                </p>
+              </div>
 
-                <Link
-                  to={`/our-story/${memory.slug}`}
-                  className="hidden lg:block"
-                  aria-hidden="true"
-                  tabIndex={-1}
-                >
-                  <MemoryPlate memory={memory} className="aspect-[5/4]" />
-                </Link>
-              </li>
-            </Reveal>
+              <div className="hidden xl:block">
+                <ChapterFolder
+                  memory={memory}
+                  index={index}
+                  className="lg:mx-0 lg:w-[220px]"
+                />
+              </div>
+            </li>
           );
         })}
       </ol>
-
-      <Reveal className="mt-16">
-        <div className="rounded-xl2 border border-line bg-surface p-7 text-center sm:p-10">
-          <LilyGarland caption="every chapter, still you" />
-          <h2 className="mt-6 font-display text-display-md text-balance text-ink">
-            That's everything I've written down so far.
-          </h2>
-          <p className="mx-auto mt-3 max-w-md text-[0.92rem] leading-relaxed text-ink-muted">
-            There's one more page. I'd rather you found it yourself than have me
-            hand it to you.
-          </p>
-          <Link
-            to="/our-question"
-            className={buttonVariants({
-              variant: "secondary",
-              size: "md",
-              className: "mt-6",
-            })}
-          >
-            I think I found it
-          </Link>
-        </div>
-      </Reveal>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
-import { BookOpen, Gift, Home, Lock, Settings, Shield } from "lucide-react";
+import { Link, NavLink, useLocation, useOutlet } from "react-router-dom";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { BookOpen, Gift, Home, Lock, Settings } from "lucide-react";
 import { HeartMark } from "@/components/floral/HeartMark";
 import { FruitStickerFooter } from "@/components/ui/fruit-sticker-footer";
 import { features } from "@/config/features";
@@ -12,7 +13,6 @@ const mobileNav = [
   { to: "/", label: "Home", icon: Home },
   { to: "/our-story", label: "Story", icon: BookOpen },
   { to: "/a-gift", label: "Gift", icon: Gift },
-  { to: "/privacy", label: "Privacy", icon: Shield },
 ] as const;
 
 function lockDevice() {
@@ -46,9 +46,9 @@ function Header() {
               end={item.to === "/"}
               className={({ isActive }) =>
                 cn(
-                  "rounded-full border border-transparent px-4 py-2 text-[0.82rem] tracking-[-0.01em] text-ink-muted transition-colors hover:bg-canvas/50 hover:text-ink hover:backdrop-blur-md",
+                  "rounded-full border border-white/70 bg-blush/20 px-4 py-2 text-[0.82rem] tracking-[-0.01em] text-ink-muted shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_10px_28px_-22px_rgba(74,10,29,0.5)] backdrop-blur-xl transition-colors hover:bg-blush/45 hover:text-ink",
                   isActive &&
-                    "border-line/60 bg-canvas/55 text-ink shadow-soft backdrop-blur-md",
+                    "border-rose-soft/35 bg-blush/60 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_12px_32px_-20px_rgba(194,0,95,0.4)]",
                 )
               }
             >
@@ -60,7 +60,7 @@ function Header() {
           <Link
             to="/preferences"
             aria-label="Preferences"
-            className="flex h-9 w-9 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-blush hover:text-ink"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/70 bg-blush/20 text-ink-muted shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_10px_28px_-22px_rgba(74,10,29,0.5)] backdrop-blur-xl transition-colors hover:bg-blush/50 hover:text-ink"
           >
             <Settings className="h-[1.05rem] w-[1.05rem]" />
           </Link>
@@ -69,7 +69,7 @@ function Header() {
             type="button"
             onClick={lockDevice}
             aria-label="Lock this device"
-            className="flex h-9 w-9 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-blush hover:text-ink"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/70 bg-blush/20 text-ink-muted shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_10px_28px_-22px_rgba(74,10,29,0.5)] backdrop-blur-xl transition-colors hover:bg-blush/50 hover:text-ink"
           >
             <Lock className="h-[1.05rem] w-[1.05rem]" />
           </button>
@@ -138,9 +138,9 @@ function MobileNav() {
               tabIndex={visible ? undefined : -1}
               className={({ isActive }) =>
                 cn(
-                  "flex flex-col items-center gap-1 rounded-full border border-transparent py-1.5 text-[0.6rem] tracking-[0.04em] text-ink-muted transition-colors",
+                  "flex flex-col items-center gap-1 rounded-full border border-white/60 bg-blush/15 py-1.5 text-[0.6rem] tracking-[0.04em] text-ink-muted backdrop-blur-xl transition-colors",
                   isActive &&
-                    "border-line/60 bg-canvas/55 text-rose-deep shadow-soft backdrop-blur-md",
+                    "border-rose-soft/35 bg-blush/60 text-rose-deep shadow-soft",
                 )
               }
             >
@@ -163,10 +163,42 @@ function MobileNav() {
 
 function ScrollToTop() {
   const { pathname } = useLocation();
+  const reduce = useReducedMotion() ?? false;
+
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
-  }, [pathname]);
+    if (reduce) {
+      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+    }, 380);
+    return () => window.clearTimeout(timer);
+  }, [pathname, reduce]);
+
   return null;
+}
+
+function PageTransition() {
+  const { pathname } = useLocation();
+  const outlet = useOutlet();
+  const reduce = useReducedMotion() ?? false;
+
+  if (reduce) return <>{outlet}</>;
+
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      <motion.div
+        key={pathname}
+        initial={{ opacity: 0, x: 28 }}
+        animate={{ opacity: 1, x: 0 }}
+        exit={{ opacity: 0, x: -28 }}
+        transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+      >
+        {outlet}
+      </motion.div>
+    </AnimatePresence>
+  );
 }
 
 export function Shell() {
@@ -191,7 +223,7 @@ export function Shell() {
             isHome && "-mt-16",
           )}
         >
-          <Outlet />
+          <PageTransition />
         </main>
         <Footer />
         <MobileNav />
